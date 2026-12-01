@@ -1,0 +1,14 @@
+{
+  "description": "Sample tenant/client fixtures for matchmaking E2E (IDs are replaced at runtime with generated UUIDs)",
+  "tenants": [
+    {
+      "name": "e2e-tenant",
+      "clients": [
+        {
+          "name": "e2e-client",
+          "subscriptions": ["premium_tournament_organizer", "queue_standard"]
+        }
+      ]
+    }
+  ]
+}
