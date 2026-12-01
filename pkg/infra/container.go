@@ -34,6 +34,8 @@ func Inject(c container.Container) error {
 		mongodb.InjectMatchResultRepository,
 		mongodb.InjectPlayerRatingRepository,
 		mongodb.InjectRatingsProcessedStore,
+		mongodb.InjectPrizesDistributedStore,
+		mongodb.InjectLobbyPrizePoolReader,
 		mongodb.InjectLegacySessionsRepository,
 		squad.Inject,
 		billing.Inject,

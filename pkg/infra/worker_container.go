@@ -27,6 +27,7 @@ func InjectWorker(c container.Container) error {
 		mongodb.InjectPlayerRatingRepository,
 		mongodb.InjectRatingsProcessedStore,
 		mongodb.InjectPrizesDistributedStore,
+		mongodb.InjectLobbyPrizePoolReader,
 		mongodb.InjectAnalyticsTrackedStore,
 		mongodb.InjectLegacySessionsRepository,
 		InjectKafka,

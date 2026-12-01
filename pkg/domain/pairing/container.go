@@ -277,9 +277,9 @@ func Inject(c container.Container) error {
 		return err
 	}
 
-	// Prize distribution: NoOp resolver (replace with real impl when lobby/prize pool context available)
-	if err := c.Singleton(func() pairing_out.PrizeAmountResolver {
-		return usecases.NewNoOpPrizeAmountResolver()
+	// Prize distribution: resolve amounts from lobby prize pool (falls back to skip when absent)
+	if err := c.Singleton(func(reader pairing_out.LobbyPrizePoolReader) pairing_out.PrizeAmountResolver {
+		return usecases.NewLobbyPrizePoolResolver(reader)
 	}); err != nil {
 		return err
 	}
