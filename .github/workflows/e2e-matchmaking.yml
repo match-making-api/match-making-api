@@ -1,0 +1,41 @@
+name: E2E Matchmaking
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+  workflow_dispatch:
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Contract tests
+        run: make e2e-contract
+
+      - name: Start E2E stack
+        run: make e2e-up
+
+      - name: Run E2E suite
+        env:
+          KAFKA_BOOTSTRAP_SERVERS: 127.0.0.1:29092
+          MONGO_URI: mongodb://127.0.0.1:37019/matchmaking_e2e
+          MONGO_DB_NAME: matchmaking_e2e
+        run: make e2e-run
+
+      - name: Tear down
+        if: always()
+        run: make e2e-down

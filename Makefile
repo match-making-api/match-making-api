@@ -2,6 +2,7 @@
 .PHONY: docker-down
 .PHONY: test-kafka
 .PHONY: coverage
+.PHONY: e2e-build e2e-up e2e-run e2e-down e2e-contract
 
 # Detect the operating system (use go env - reliable when Go is installed)
 DETECTED_GOOS := $(shell go env GOOS)
@@ -185,6 +186,19 @@ test-coverage:
 	@go test -covermode=atomic -coverprofile=coverage.out ./...
 	@mkdir -p ./.coverage  
 	@go tool cover -html=coverage.out -o ./.coverage/coverage.html 
+
+# E2E / integration suite (2509-005) — requires Docker for Kafka + MongoDB
+E2E_COMPOSE := docker compose -f test/e2e/docker-compose.e2e.yml
+e2e-build: ## Pull/build E2E compose images
+	$(E2E_COMPOSE) pull
+e2e-up: ## Start Kafka + MongoDB for E2E
+	$(E2E_COMPOSE) up -d --wait
+e2e-run: ## Run E2E tests (tag e2e) against local compose (defaults: KAFKA 127.0.0.1:29092, MONGO 37019)
+	$(GO) test -tags=e2e ./test/e2e/... -count=1 -v -p 1 -vet=off
+e2e-down: ## Tear down E2E compose stack
+	$(E2E_COMPOSE) down -v
+e2e-contract: ## Schema contract tests (no Docker)
+	$(GO) test ./test/contract/... -count=1 -vet=off
 
 test-kafka-produce:
 	@go run pkg/infra/events/pub_kafka_poc.go

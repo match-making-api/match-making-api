@@ -1,3 +1,5 @@
+[![E2E](https://img.shields.io/github/actions/workflow/status/match-making-api/match-making-api/e2e-matchmaking.yml?branch=develop&label=E2E&logo=github)](https://github.com/match-making-api/match-making-api/actions/workflows/e2e-matchmaking.yml)
+
 ## Architecture
 
 ### Services
