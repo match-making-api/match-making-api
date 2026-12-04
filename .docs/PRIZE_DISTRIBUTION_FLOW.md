@@ -57,7 +57,20 @@ Fluxo completo de MatchResultsCalculated até PrizeDistributed: consumo, identif
 
 ## PrizeAmountResolver
 
-Interface para obter valores de prêmio por partida. Implementações podem consultar lobby/prize pool, replay-api ou config. **Implementação atual**: `NoOpPrizeAmountResolver` — retorna nil (nenhum prêmio); substituir por implementação real quando lobby/prize pool estiver disponível.
+Interface para obter valores de prêmio por partida.
+
+**Implementação atual (produção):** `LobbyPrizePoolResolver` — carrega o prize pool do lobby via `LobbyPrizePoolReader` (MongoDB).
+
+| Condição | Comportamento |
+|----------|---------------|
+| Sem `lobby_id` | skip (nil) |
+| Lobby/pool ausente | skip |
+| Ownership (`tenant_id`/`client_id`) diverge | skip |
+| Status ≠ `locked` | skip (escrow ainda não pronto; `locked` = equivalente a Distributing) |
+| `winner_take_all` / `winner_takes_all` / `equal_split` | divide `amount_cents` entre `WinnerPlayerIDs` |
+| Outras regras (`top_three_split`, etc.) | skip até haver ranking no evento |
+
+`NoOpPrizeAmountResolver` permanece para testes.
 
 ## Persistência (MongoDB)
 

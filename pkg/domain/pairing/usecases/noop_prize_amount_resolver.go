@@ -7,8 +7,8 @@ import (
 )
 
 // NoOpPrizeAmountResolver is a PrizeAmountResolver that returns no prizes.
-// Use when prize pool / distribution rules are not yet implemented or live in replay-api.
-// Replace with a real implementation (e.g. LobbyPrizePoolResolver) when prize context is available.
+// Kept for tests and environments without lobby prize-pool context.
+// Production wiring uses LobbyPrizePoolResolver.
 type NoOpPrizeAmountResolver struct{}
 
 // NewNoOpPrizeAmountResolver creates a resolver that always returns no prizes.
